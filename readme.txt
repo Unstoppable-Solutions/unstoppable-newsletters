@@ -3,7 +3,7 @@ Contributors: paramedic192
 Tags: newsletter, pdf, email newsletter, monthly newsletter, document library
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 1.6.16
+Stable tag: 1.7.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -120,6 +120,14 @@ Visit [https://unstoppablesolutions.app](https://unstoppablesolutions.app) for d
 5. Individual newsletter edit screen
 
 == Changelog ==
+
+= 1.7.0 =
+* Added: Double opt-in (email confirmation) for new subscribers
+* Added: "Require Email Confirmation" setting in Subscriber Options
+* Added: Confirmation email with branded message and confirm link
+* Added: Resend confirmation button for pending subscribers in admin
+* Added: Pending status filter in subscriber list
+* Improved: GDPR compliance with optional email verification
 
 = 1.6.16 =
 * Added CHANGELOG.md with full version history

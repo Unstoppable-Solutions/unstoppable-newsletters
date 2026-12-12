@@ -3,7 +3,7 @@
  * Plugin Name: Unstoppable Newsletters
  * Plugin URI: https://unstoppablesolutions.app/plugins/unstoppable-newsletters/
  * Description: A beautiful, filterable newsletter library with year tabs, featured sections, and PDF downloads. Perfect for any organization that publishes monthly newsletters.
- * Version: 1.6.16
+ * Version: 1.7.0
  * Author: Unstoppable Solutions
  * Author URI: https://unstoppablesolutions.app
  * Text Domain: unstoppable-newsletters
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'UNSTNE_VERSION', '1.6.16' );
+define( 'UNSTNE_VERSION', '1.7.0' );
 define( 'UNSTNE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UNSTNE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'UNSTNE_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -712,6 +712,9 @@ final class UNSTNE_Plugin {
         // Hide coming soon setting.
         $sanitized['hide_coming_soon'] = isset( $input['hide_coming_soon'] ) && 'yes' === $input['hide_coming_soon'] ? 'yes' : 'no';
 
+        // Require email confirmation (double opt-in) setting.
+        $sanitized['require_confirmation'] = isset( $input['require_confirmation'] ) && 'yes' === $input['require_confirmation'] ? 'yes' : 'no';
+
         return $sanitized;
     }
 
@@ -836,6 +839,22 @@ final class UNSTNE_Plugin {
                                         <?php esc_html_e( 'Only show published newsletters (hide empty placeholders)', 'unstoppable-newsletters' ); ?>
                                     </label>
                                     <p class="description"><?php esc_html_e( 'Enable this if you don\'t publish on a regular schedule.', 'unstoppable-newsletters' ); ?></p>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h2><?php esc_html_e( 'Subscriber Options', 'unstoppable-newsletters' ); ?></h2>
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row">
+                                    <label for="require_confirmation"><?php esc_html_e( 'Require Email Confirmation', 'unstoppable-newsletters' ); ?></label>
+                                </th>
+                                <td>
+                                    <label>
+                                        <input type="checkbox" name="<?php echo esc_attr( UNSTNE_OPTION_PREFIX ); ?>_settings[require_confirmation]" id="require_confirmation" value="yes" <?php checked( $settings['require_confirmation'] ?? 'no', 'yes' ); ?>>
+                                        <?php esc_html_e( 'Send confirmation email before adding subscriber (double opt-in)', 'unstoppable-newsletters' ); ?>
+                                    </label>
+                                    <p class="description"><?php esc_html_e( 'Recommended for GDPR compliance. New subscribers must click a link in their email to confirm.', 'unstoppable-newsletters' ); ?></p>
                                 </td>
                             </tr>
                         </table>

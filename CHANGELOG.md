@@ -7,6 +7,19 @@ This changelog follows [Keep a Changelog](https://keepachangelog.com) format.
 
 _No unreleased changes._
 
+## [1.7.0] - 2026-12-12
+
+### Added
+- Double opt-in (email confirmation) for new subscribers
+- "Require Email Confirmation" setting in Subscriber Options section
+- Confirmation email with branded message and one-click confirm link
+- Resend confirmation button for pending subscribers in admin
+- Pending status filter in subscriber list
+- `confirmed_at` and `confirmation_token` columns in subscribers table
+
+### Changed
+- Improved GDPR compliance with optional email verification workflow
+
 ## [1.6.16] - 2026-10-23
 
 ### Added
