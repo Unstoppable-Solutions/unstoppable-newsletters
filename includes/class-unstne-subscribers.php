@@ -293,6 +293,7 @@ class UNSTNE_Subscribers {
             $site_name
         );
 
+        /* translators: %s: Subscriber name */
         $greeting = $name ? sprintf( __( 'Hi %s,', 'unstoppable-newsletters' ), $name ) : __( 'Hi there,', 'unstoppable-newsletters' );
 
         $message = $greeting . "\n\n";
